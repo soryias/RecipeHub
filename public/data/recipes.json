@@ -1,0 +1,242 @@
+[
+  {
+    "id": "tomato-pasta",
+    "title": "Roasted Tomato Pasta",
+    "category": "Dinner",
+    "description": "Sweet roasted tomatoes, aromatic garlic and fresh basil tossed through tender pasta.",
+    "minutes": 30,
+    "servings": 4,
+    "ingredients": [
+      "300 g penne",
+      "400 g cherry tomatoes",
+      "2 garlic cloves",
+      "Olive oil",
+      "Fresh basil"
+    ],
+    "steps": [
+      "Roast tomatoes and garlic with olive oil at 200°C for 20 minutes.",
+      "Cook the pasta according to its packet instructions.",
+      "Toss the pasta with the roasted tomatoes and basil."
+    ]
+  },
+  {
+    "id": "lemon-chicken",
+    "title": "Lemon & Herb Chicken",
+    "category": "Dinner",
+    "description": "Tender chicken with bright lemon, rosemary and a colourful side of vegetables.",
+    "minutes": 40,
+    "servings": 4,
+    "ingredients": [
+      "4 chicken breasts",
+      "1 lemon",
+      "Rosemary",
+      "2 peppers",
+      "Olive oil"
+    ],
+    "steps": [
+      "Season the chicken with lemon, rosemary and olive oil.",
+      "Roast chicken and peppers until the chicken is fully cooked.",
+      "Rest briefly and serve with the roasted peppers."
+    ]
+  },
+  {
+    "id": "berry-pancakes",
+    "title": "Blueberry Pancakes",
+    "category": "Breakfast",
+    "description": "Fluffy breakfast pancakes dotted with blueberries and finished with maple syrup.",
+    "minutes": 20,
+    "servings": 3,
+    "ingredients": [
+      "150 g flour",
+      "1 egg",
+      "200 ml milk",
+      "100 g blueberries",
+      "Maple syrup"
+    ],
+    "steps": [
+      "Whisk flour, egg and milk into a smooth batter.",
+      "Fold in blueberries and cook small ladles in a hot pan.",
+      "Flip when bubbles appear and serve with maple syrup."
+    ]
+  },
+  {
+    "id": "chickpea-salad",
+    "title": "Mediterranean Chickpea Salad",
+    "category": "Lunch",
+    "description": "Crunchy cucumber, juicy tomatoes and chickpeas dressed with lemon and olive oil.",
+    "minutes": 15,
+    "servings": 3,
+    "ingredients": [
+      "400 g chickpeas",
+      "1 cucumber",
+      "2 tomatoes",
+      "1 lemon",
+      "Parsley"
+    ],
+    "steps": [
+      "Drain the chickpeas and chop the vegetables.",
+      "Mix everything in a bowl with lemon juice and olive oil.",
+      "Season and finish with chopped parsley."
+    ]
+  },
+  {
+    "id": "mushroom-risotto",
+    "title": "Creamy Mushroom Risotto",
+    "category": "Dinner",
+    "description": "Silky arborio rice with golden mushrooms and a sprinkle of parmesan.",
+    "minutes": 45,
+    "servings": 4,
+    "ingredients": [
+      "300 g arborio rice",
+      "300 g mushrooms",
+      "1 onion",
+      "1 litre vegetable stock",
+      "Parmesan"
+    ],
+    "steps": [
+      "Sauté onion and mushrooms until soft and golden.",
+      "Stir in rice and gradually add warm stock, stirring regularly.",
+      "Finish with parmesan when the rice is tender."
+    ]
+  },
+  {
+    "id": "avocado-toast",
+    "title": "Avocado & Tomato Toast",
+    "category": "Breakfast",
+    "description": "Toasted sourdough with creamy avocado, cherry tomatoes and cracked pepper.",
+    "minutes": 10,
+    "servings": 2,
+    "ingredients": [
+      "2 slices sourdough",
+      "1 avocado",
+      "Cherry tomatoes",
+      "Lemon juice",
+      "Black pepper"
+    ],
+    "steps": [
+      "Toast the bread until golden.",
+      "Mash avocado with lemon juice and spread over toast.",
+      "Top with sliced tomatoes and pepper."
+    ]
+  },
+  {
+    "id": "lentil-soup",
+    "title": "Carrot & Lentil Soup",
+    "category": "Lunch",
+    "description": "A comforting bowl of red lentils, carrots and warming spices.",
+    "minutes": 35,
+    "servings": 4,
+    "ingredients": [
+      "200 g red lentils",
+      "3 carrots",
+      "1 onion",
+      "1 litre vegetable stock",
+      "Cumin"
+    ],
+    "steps": [
+      "Sauté chopped onion, carrots and cumin.",
+      "Add lentils and stock, then simmer until soft.",
+      "Blend to the desired texture and serve warm."
+    ]
+  },
+  {
+    "id": "apple-crumble",
+    "title": "Cinnamon Apple Crumble",
+    "category": "Dessert",
+    "description": "Baked cinnamon apples beneath a golden oat and butter crumble.",
+    "minutes": 45,
+    "servings": 6,
+    "ingredients": [
+      "5 apples",
+      "120 g oats",
+      "100 g flour",
+      "80 g butter",
+      "Cinnamon",
+      "Sugar"
+    ],
+    "steps": [
+      "Chop apples and place in a baking dish with cinnamon.",
+      "Rub butter into flour and oats, then add sugar.",
+      "Scatter crumble over the apples and bake at 180°C until golden."
+    ]
+  },
+  {
+    "id": "hummus",
+    "title": "Lemon Hummus",
+    "category": "Snack",
+    "description": "Smooth, creamy chickpea dip with tahini, garlic and lemon.",
+    "minutes": 10,
+    "servings": 4,
+    "ingredients": [
+      "400 g chickpeas",
+      "2 tbsp tahini",
+      "1 lemon",
+      "1 garlic clove",
+      "Olive oil"
+    ],
+    "steps": [
+      "Drain chickpeas and add to a food processor.",
+      "Blend with tahini, lemon, garlic and olive oil.",
+      "Add a little water if needed and serve."
+    ]
+  },
+  {
+    "id": "vegetable-wrap",
+    "title": "Rainbow Vegetable Wrap",
+    "category": "Lunch",
+    "description": "A colourful tortilla wrap filled with vegetables, hummus and crisp leaves.",
+    "minutes": 15,
+    "servings": 2,
+    "ingredients": [
+      "2 tortillas",
+      "4 tbsp hummus",
+      "1 carrot",
+      "1 pepper",
+      "Lettuce"
+    ],
+    "steps": [
+      "Spread hummus over each tortilla.",
+      "Slice vegetables and arrange with lettuce.",
+      "Roll tightly, cut in half and serve."
+    ]
+  },
+  {
+    "id": "banana-muffins",
+    "title": "Banana Oat Muffins",
+    "category": "Snack",
+    "description": "Soft banana muffins with oats and a warm touch of cinnamon.",
+    "minutes": 30,
+    "servings": 6,
+    "ingredients": [
+      "2 bananas",
+      "150 g oats",
+      "2 eggs",
+      "1 tsp baking powder",
+      "Cinnamon"
+    ],
+    "steps": [
+      "Mash bananas and mix with the remaining ingredients.",
+      "Spoon into a lined muffin tin.",
+      "Bake at 180°C until set and golden."
+    ]
+  },
+  {
+    "id": "chocolate-mousse",
+    "title": "Chocolate Mousse",
+    "category": "Dessert",
+    "description": "A rich, airy chocolate dessert served in little glasses.",
+    "minutes": 25,
+    "servings": 4,
+    "ingredients": [
+      "150 g dark chocolate",
+      "250 ml whipping cream",
+      "1 tbsp sugar",
+      "Vanilla"
+    ],
+    "steps": [
+      "Melt chocolate gently and allow it to cool slightly.",
+      "Whip cream with sugar and vanilla.",
+      "Fold in chocolate and chill until set."
+    ]
+  }
+]

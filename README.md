@@ -4,7 +4,7 @@ RecipeHub is a responsive React and TypeScript single-page application for brows
 
 **Module:** 5COSC026W Advanced Client-Side Development
 
-**Live website:** [Replace with your verified GitHub Pages URL after deployment.]
+**Live website:** https://soryias.github.io/RecipeHub/
 
 ## Installation and development
 

@@ -1,4 +1,5 @@
 import { categories, type Recipe, type RecipeInput } from '../types/recipe'
+import { isDuplicateTitle } from '../utils/validation'
 
 const DATA_URL = `${import.meta.env.BASE_URL}data/recipes.json`
 const STORAGE_KEY = 'recipehub-recipes-v1'
@@ -55,12 +56,18 @@ const pause = () => new Promise<void>(resolve => setTimeout(resolve, 180))
 
 export async function createRecipe(recipes: Recipe[], input: RecipeInput): Promise<Recipe[]> {
   await pause()
+  if (isDuplicateTitle(input.title, recipes.map(r => r.title))) {
+    throw new Error('A recipe with this name already exists. Choose a different name.')
+  }
   return persist([...recipes, { ...input, id: crypto.randomUUID() }])
 }
 
 export async function updateRecipe(recipes: Recipe[], id: string, input: RecipeInput): Promise<Recipe[]> {
   await pause()
   if (!recipes.some(r => r.id === id)) throw new Error('This recipe no longer exists.')
+  if (isDuplicateTitle(input.title, recipes.filter(r => r.id !== id).map(r => r.title))) {
+    throw new Error('A recipe with this name already exists. Choose a different name.')
+  }
   return persist(recipes.map(r => r.id === id ? { ...input, id } : r))
 }
 

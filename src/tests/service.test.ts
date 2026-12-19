@@ -19,12 +19,12 @@ describe('recipe service', () => {
   })
   it('creates, persists, edits and deletes a recipe immutably', async () => {
     const { id: _id, ...input } = seed
-    const added = await createRecipe([seed], input)
+    const added = await createRecipe([seed], { ...input, title: 'Carrot soup' })
     expect(added).toHaveLength(2)
     expect(added[0]).toEqual(seed)
     const edited = await updateRecipe(added, added[1].id, {...input, title: 'Updated soup'})
     expect(edited[1].title).toBe('Updated soup')
-    expect(added[1].title).toBe('Soup')
+    expect(added[1].title).toBe('Carrot soup')
     const removed = await deleteRecipe(edited, edited[1].id)
     expect(removed).toEqual([seed])
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => [] }))

@@ -7,9 +7,20 @@ const lines = (value: string) => value.split('\n').map(line => line.trim()).filt
 const integerIn = (value: string, min: number, max: number) =>
   value.trim() !== '' && Number.isInteger(Number(value)) && Number(value) >= min && Number(value) <= max
 
-export function validateRecipe(draft: RecipeDraft): FieldErrors {
+// Ignore letter case and repeated spaces when comparing titles.
+export function normaliseRecipeTitle(title: string): string {
+  return title.trim().replace(/\s+/g, ' ').toLowerCase()
+}
+
+export function isDuplicateTitle(title: string, existingTitles: readonly string[]): boolean {
+  const normalised = normaliseRecipeTitle(title)
+  return existingTitles.some(existing => normaliseRecipeTitle(existing) === normalised)
+}
+
+export function validateRecipe(draft: RecipeDraft, existingTitles: readonly string[] = []): FieldErrors {
   const errors: FieldErrors = {}
   if (draft.title.trim().length < 3 || draft.title.trim().length > 70) errors.title = 'Enter a name of 3–70 characters.'
+  else if (isDuplicateTitle(draft.title, existingTitles)) errors.title = 'A recipe with this name already exists. Choose a different name.'
   if (!categories.some(c => c === draft.category)) errors.category = 'Select a category.'
   if (draft.description.trim().length < 15 || draft.description.trim().length > 280) errors.description = 'Describe the recipe in 15–280 characters.'
   if (!integerIn(draft.minutes, 1, 600)) errors.minutes = 'Enter a whole number from 1 to 600.'

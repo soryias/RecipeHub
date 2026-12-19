@@ -4,12 +4,12 @@ import { blankDraft, toDraft, toInput, validateRecipe } from '../utils/validatio
 import { Field } from './Field'
 import { Button } from './Button'
 import { Link } from 'react-router-dom'
-interface Props { initial?: Recipe; onSave: (input: RecipeInput) => Promise<void>; saving: boolean }
-export function RecipeForm({ initial, onSave, saving }: Props) {
+interface Props { initial?: Recipe; existingTitles?: readonly string[]; onSave: (input: RecipeInput) => Promise<void>; saving: boolean }
+export function RecipeForm({ initial, existingTitles = [], onSave, saving }: Props) {
   const [draft, setDraft] = useState<RecipeDraft>(() => initial ? toDraft(initial) : blankDraft)
   const [touched, setTouched] = useState<Partial<Record<keyof RecipeDraft, boolean>>>({})
   const [serverError, setServerError] = useState('')
-  const errors = validateRecipe(draft)
+  const errors = validateRecipe(draft, existingTitles)
   const invalid = Object.keys(errors).length > 0
   function change<K extends keyof RecipeDraft>(field: K, value: RecipeDraft[K]) {
     setDraft(old => ({ ...old, [field]: value }))
@@ -58,7 +58,7 @@ export function RecipeForm({ initial, onSave, saving }: Props) {
       <textarea {...attributes('steps')} rows={5} value={draft.steps} onChange={e => change('steps', e.target.value)} required />
     </Field>
     {serverError && <p className="error-banner" role="alert">{serverError}</p>}
-    <p className="form-note" aria-live="polite">{invalid ? 'Complete all seven fields to enable saving.' : 'All fields are valid.'}</p>
+    <p className="form-note" aria-live="polite">{invalid ? 'Complete all fields and correct any errors to enable saving.' : 'All fields are valid.'}</p>
     <div className="actions"><Button type="submit" disabled={saving || invalid}>{saving ? 'Saving…' : initial ? 'Save changes' : 'Add recipe'}</Button><Link className="button button--secondary" to="/dashboard">Cancel</Link></div>
   </form>
 }

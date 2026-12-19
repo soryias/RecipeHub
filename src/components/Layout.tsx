@@ -22,6 +22,7 @@ export function Layout() {
       <Link to="/" className="brand"><span aria-hidden="true" className="brand-mark">✳</span> RecipeHub</Link>
       <nav aria-label="Main navigation">
         <NavLink end to="/">Home</NavLink><NavLink to="/recipes">Recipes</NavLink>
+        <NavLink to="/favourites">Favourites</NavLink>
         <NavLink to="/dashboard">My collection</NavLink>
         {session ? <Button variant="secondary" onClick={() => { logout(); navigate('/login', { replace: true }) }}>Log out</Button> : <NavLink to="/login" className="nav-login">Log in</NavLink>}
       </nav>

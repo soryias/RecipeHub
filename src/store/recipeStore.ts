@@ -7,6 +7,7 @@ interface RecipeState {
   recipes: Recipe[]
   status: Status
   error: string
+  canRestore: boolean
   saving: boolean
   load: () => Promise<void>
   reset: () => Promise<void>
@@ -31,21 +32,21 @@ export const useRecipeStore = create<RecipeState>((set, get) => {
     }
   }
   return {
-    recipes: [], status: 'idle', error: '', saving: false,
+    recipes: [], status: 'idle', error: '', canRestore: false, saving: false,
     load: async () => {
       if (get().status === 'loading' || get().status === 'success') return
       set({ status: 'loading', error: '' })
       try {
-        set({ recipes: await service.fetchRecipes(), status: 'success' })
+        set({ recipes: await service.fetchRecipes(), status: 'success', canRestore: false })
       } catch (error) {
-        set({ status: 'error', error: message(error) })
+        set({ status: 'error', error: message(error), canRestore: error instanceof service.SavedRecipeDataError })
       }
     },
     reset: async () => {
       if (get().status === 'loading' || get().saving) return
       set({ status: 'loading', error: '' })
       try {
-        set({ recipes: await service.resetRecipes(), status: 'success' })
+        set({ recipes: await service.resetRecipes(), status: 'success', canRestore: false })
       } catch (error) {
         set({ status: 'error', error: message(error) })
       }

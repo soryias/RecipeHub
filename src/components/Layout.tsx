@@ -10,7 +10,14 @@ export function Layout() {
   const navigate = useNavigate()
   const location = useLocation()
   const main = useRef<HTMLElement>(null)
-  useEffect(() => { main.current?.focus(); window.scrollTo(0, 0) }, [location.pathname])
+  const previousPath = useRef(location.pathname)
+  useEffect(() => {
+    // Leave initial focus alone so keyboard users reach the skip link first.
+    if (previousPath.current === location.pathname) return
+    previousPath.current = location.pathname
+    main.current?.focus()
+    window.scrollTo(0, 0)
+  }, [location.pathname])
   useEffect(() => {
     if (!session) return
     const timer = window.setTimeout(() => {

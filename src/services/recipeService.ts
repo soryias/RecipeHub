@@ -29,17 +29,39 @@ function parseRecipes(value: unknown): Recipe[] {
   return value
 }
 
+// Only unreadable saved data needs a destructive recovery option.
+export class SavedRecipeDataError extends Error {
+  constructor() {
+    super('Saved recipes could not be read. You can restore the original collection if retrying does not help.')
+    this.name = 'SavedRecipeDataError'
+  }
+}
+
+async function fetchOriginalRecipes(errorMessage: string): Promise<Recipe[]> {
+  let response: Response
+  try {
+    response = await fetch(DATA_URL)
+  } catch {
+    throw new Error(errorMessage)
+  }
+  if (!response.ok) throw new Error(errorMessage)
+  return parseRecipes(await response.json())
+}
+
 export async function fetchRecipes(): Promise<Recipe[]> {
   // Fetch the supplied JSON, then use the locally saved collection if it exists.
-  const response = await fetch(DATA_URL)
-  if (!response.ok) throw new Error('Could not load recipes. Please try again.')
-  const seed = parseRecipes(await response.json())
-  const saved = localStorage.getItem(STORAGE_KEY)
+  const seed = await fetchOriginalRecipes('Could not load recipes. Check your connection and try again.')
+  let saved: string | null
+  try {
+    saved = localStorage.getItem(STORAGE_KEY)
+  } catch {
+    throw new Error('Recipe storage is unavailable. Check your browser settings and try again.')
+  }
   if (saved === null) return seed
   try {
     return parseRecipes(JSON.parse(saved))
   } catch {
-    throw new Error('Saved recipes could not be read. Reset the collection to recover.')
+    throw new SavedRecipeDataError()
   }
 }
 
@@ -78,9 +100,12 @@ export async function deleteRecipe(recipes: Recipe[], id: string): Promise<Recip
 }
 
 export async function resetRecipes(): Promise<Recipe[]> {
-  const response = await fetch(DATA_URL)
-  if (!response.ok) throw new Error('Could not restore the original recipes.')
-  const recipes = parseRecipes(await response.json())
-  localStorage.removeItem(STORAGE_KEY)
+  // Do not remove the saved data until the original collection is available and valid.
+  const recipes = await fetchOriginalRecipes('Could not restore the original recipes. Check your connection and try again.')
+  try {
+    localStorage.removeItem(STORAGE_KEY)
+  } catch {
+    throw new Error('Could not restore the collection. Check your browser storage and try again.')
+  }
   return recipes
 }

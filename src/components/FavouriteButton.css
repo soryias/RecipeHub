@@ -1,0 +1,58 @@
+/* Shared, keyboard-accessible favourite button. */
+.recipe-card .recipe-card-top {
+  position: relative;
+}
+
+.favourite-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  gap: 8px;
+  padding: 7px;
+  border: 1px solid #d3d8cc;
+  border-radius: 50%;
+  background: #fffdf8;
+  color: #244c3b;
+  cursor: pointer;
+  font-weight: 650;
+  line-height: 1.2;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+}
+
+.recipe-card-top > .favourite-button {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+}
+
+.favourite-heart {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.favourite-button:hover {
+  background: #f4f1e5;
+}
+
+.favourite-button[aria-pressed="true"] {
+  color: #a02736;
+  background: #fff2f0;
+  border-color: #c98789;
+}
+
+.favourite-button--inline {
+  position: static;
+  border-radius: 9px;
+  padding: 10px 16px;
+  box-shadow: none;
+}
+
+.recipe-detail-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}

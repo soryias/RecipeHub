@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Recipe } from '../types/recipe'
 import './RecipeCard.css'
+import { FavouriteButton } from './FavouriteButton'
 
 interface Props { recipe: Recipe }
 
@@ -36,6 +37,7 @@ export function RecipeCard({ recipe }: Props) {
           {recipe.category === 'Breakfast' ? '☀' : recipe.category === 'Dessert' ? '✿' : recipe.category === 'Snack' ? '✦' : '✳'}
         </span>
       )}
+      <FavouriteButton recipeId={recipe.id} recipeTitle={recipe.title} />
     </div>
     <div className="recipe-card-body">
       <h2><Link to={`/recipes/${recipe.id}`}>{recipe.title}</Link></h2>

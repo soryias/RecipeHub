@@ -1,0 +1,58 @@
+/* Home page banner: two columns on desktop and one on mobile. */
+.hero.home-hero {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  align-items: stretch;
+  min-height: 410px;
+  padding: 0;
+  gap: 0;
+}
+
+.home-hero-content {
+  align-self: center;
+  padding: clamp(28px, 4.3vw, 58px);
+}
+
+.home-hero .hero-description {
+  max-width: 520px;
+}
+
+.home-hero-photo {
+  position: relative;
+  min-width: 0;
+  min-height: 100%;
+  background: #ddd0b6;
+}
+
+.home-hero-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 900px) {
+  .hero.home-hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    min-height: 330px;
+  }
+  .home-hero .actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero.home-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .home-hero-content {
+    padding: 26px 24px 28px;
+  }
+  .home-hero-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+}

@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
+import { useFavouriteStore } from '../store/favouriteStore'
 import { Button } from './Button'
 export function Layout() {
   const session = useAuthStore(s => s.session)
   const logout = useAuthStore(s => s.logout)
+  const storageError = useFavouriteStore(s => s.storageError)
   const navigate = useNavigate()
   const location = useLocation()
   const main = useRef<HTMLElement>(null)
@@ -27,7 +29,10 @@ export function Layout() {
         {session ? <Button variant="secondary" onClick={() => { logout(); navigate('/login', { replace: true }) }}>Log out</Button> : <NavLink to="/login" className="nav-login">Log in</NavLink>}
       </nav>
     </div></header>
-    <main id="main-content" tabIndex={-1} className="shell main" ref={main}><Outlet /></main>
+    <main id="main-content" tabIndex={-1} className="shell main" ref={main}>
+      {storageError && <p className="error-banner" role="status">{storageError}</p>}
+      <Outlet />
+    </main>
     <footer className="site-footer"><div className="shell footer-inner"><span>RecipeHub · A personal recipe collection</span><span>Demo project · Recipes are saved in this browser.</span></div></footer>
   </>
 }

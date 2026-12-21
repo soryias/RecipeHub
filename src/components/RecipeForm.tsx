@@ -4,20 +4,26 @@ import { blankDraft, toDraft, toInput, validateRecipe } from '../utils/validatio
 import { Field } from './Field'
 import { Button } from './Button'
 import { Link } from 'react-router-dom'
+type TextField = 'title' | 'description' | 'minutes' | 'servings' | 'ingredients' | 'steps'
 interface Props { initial?: Recipe; existingTitles?: readonly string[]; onSave: (input: RecipeInput) => Promise<void>; saving: boolean }
 export function RecipeForm({ initial, existingTitles = [], onSave, saving }: Props) {
   const [draft, setDraft] = useState<RecipeDraft>(() => initial ? toDraft(initial) : blankDraft)
-  const [touched, setTouched] = useState<Partial<Record<keyof RecipeDraft, boolean>>>({})
+  const [touched, setTouched] = useState<string[]>([])
   const [serverError, setServerError] = useState('')
   const errors = validateRecipe(draft, existingTitles)
   const invalid = Object.keys(errors).length > 0
-  function change<K extends keyof RecipeDraft>(field: K, value: RecipeDraft[K]) {
+  function change(field: TextField, value: string) {
     setDraft(old => ({ ...old, [field]: value }))
     setServerError('')
   }
-  const visibleError = (field: keyof RecipeDraft) => touched[field] ? errors[field] : undefined
+  
+  function changeCategory(value: RecipeDraft['category']) {
+    setDraft(old => ({ ...old, category: value }))
+    setServerError('')
+  }
+  const visibleError = (field: keyof RecipeDraft) => touched.includes(field) ? errors[field] : undefined
   function attributes(field: keyof RecipeDraft) {
-    return { id: field, onBlur: () => setTouched(old => ({ ...old, [field]: true })),
+    return { id: field, onBlur: () => setTouched(old => old.includes(field) ? old : [...old, field]),
       'aria-invalid': Boolean(visibleError(field)), 'aria-describedby': [
         ['ingredients', 'steps'].includes(field) ? `${field}-hint` : '',
         visibleError(field) ? `${field}-error` : '',
@@ -35,7 +41,7 @@ export function RecipeForm({ initial, existingTitles = [], onSave, saving }: Pro
         <input {...attributes('title')} value={draft.title} onChange={e => change('title', e.target.value)} required maxLength={70} placeholder="e.g. Lemon pasta" />
       </Field>
       <Field id="category" label="Category" error={visibleError('category')}>
-        <select {...attributes('category')} value={draft.category} onChange={e => change('category', e.target.value as RecipeDraft['category'])} required>
+      <select {...attributes('category')} value={draft.category} onChange={e => changeCategory(e.target.value as RecipeDraft['category'])} required>
           <option value="">Choose a category</option>{categories.map(c => <option key={c}>{c}</option>)}
         </select>
       </Field>

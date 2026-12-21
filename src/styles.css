@@ -43,13 +43,6 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 .hero-description { color: #edf1e7; max-width: 470px; margin-block: 18px 25px; }
 .hero .button--primary { color: #244c3b; background: #f1e6ca; }
 .hero .button--primary:hover { background: #fff3d6; }
-.hero-art { position: relative; min-height: 250px; display: grid; place-items: center; }
-.plate { display: grid; place-items: center; width: min(100%, 300px); aspect-ratio: 1; background: #e8dbbd; border-radius: 50%; border: 12px solid #bcb08d; box-shadow: 8px 11px 0 #163c2a; transform: rotate(-12deg); }
-.plate-inner { width: 80%; height: 80%; border: 2px solid #8a987d; border-radius: 50%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; color: #56774a; font-size: clamp(2.3rem, 6vw, 5rem); line-height: .8; }
-.plate-inner span:nth-child(2) { color: #b65b3e; transform: rotate(35deg); }
-.plate-inner span:nth-child(3) { color: #c29542; }
-.hero-sprig,.hero-spark { color: #c6d7b4; position: absolute; font-size: 4.8rem; transform: rotate(30deg); }
-.hero-sprig { bottom: -18px; right: -10px; }.hero-spark { top: -10px; left: 6px; font-size: 2.2rem; }
 .section { margin-top: 38px; }
 .section-heading, .page-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
 .section-heading p, .page-heading p { margin-top: 6px; }
@@ -143,9 +136,6 @@ dialog .actions { justify-content: end; }
   .main { padding-top: 21px; }
   .hero { grid-template-columns: 1fr; gap: 13px; padding: 24px; }
   .hero h1 { font-size: 2.65rem; }
-  .hero-art { min-height: 170px; }
-  .plate { width: 165px; border-width: 7px; }
-  .hero-sprig { right: 8%; font-size: 3.4rem; }.hero-spark { left: 8%; }
   .section-heading, .page-heading { align-items: flex-start; flex-direction: column; }
   .recipe-grid, .filters, .detail-grid, .form-grid { grid-template-columns: 1fr; }
   .recipe-card-top { height: 100px; }
